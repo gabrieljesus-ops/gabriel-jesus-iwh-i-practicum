@@ -11,11 +11,54 @@ app.use(express.json());
 // * Please DO NOT INCLUDE the private app access token in your repo. Don't do this practicum in your normal account.
 const PRIVATE_APP_ACCESS = process.env.PRIVATE_APP_ACCESS;
 
-// * Code for Route 1 goes here
+// Custom object "Brand Projects" (objectTypeId) and the custom properties it uses
+const CUSTOM_OBJECT_TYPE = '2-74148244';
+const CUSTOM_PROPERTIES = ['name', 'client', 'service'];
 
-// * Code for Route 2 goes here
+const headers = {
+    Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
+    'Content-Type': 'application/json'
+};
 
-// * Code for Route 3 goes here
+// * Route 1: homepage, lists all Brand Project records in a table
+app.get('/', async (req, res) => {
+    const listUrl = `https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_TYPE}`;
+    const params = { properties: CUSTOM_PROPERTIES.join(','), limit: 100 };
+
+    try {
+        const resp = await axios.get(listUrl, { headers, params });
+        const data = resp.data.results;
+        res.render('homepage', { title: 'Brand Projects | Integrating With HubSpot I Practicum', data });
+    } catch (error) {
+        console.error(error.response ? error.response.data : error.message);
+        res.status(500).send('Could not load the records. Check the server logs.');
+    }
+});
+
+// * Route 2: render the form to create a new Brand Project record
+app.get('/update-cobj', (req, res) => {
+    res.render('updates', { title: 'Update Custom Object Form | Integrating With HubSpot I Practicum' });
+});
+
+// * Route 3: create a new Brand Project record with the form data, then go back to the homepage
+app.post('/update-cobj', async (req, res) => {
+    const newRecord = {
+        properties: {
+            name: req.body.name,
+            client: req.body.client,
+            service: req.body.service
+        }
+    };
+    const createUrl = `https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_TYPE}`;
+
+    try {
+        await axios.post(createUrl, newRecord, { headers });
+        res.redirect('/');
+    } catch (error) {
+        console.error(error.response ? error.response.data : error.message);
+        res.status(500).send('Could not create the record. Check the server logs.');
+    }
+});
 
 /**
  * * This is sample code to give you a reference for how you should structure your calls.

@@ -1,0 +1,21 @@
+doctype html
+html
+    head
+        title= title
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet", href="/css/style.css")
+    body
+        h1 Add a Brand Project
+        a(href="/") Return to the homepage
+
+        form(action="/update-cobj" method="POST")
+            label(for="name") Name
+            input(type="text" id="name" name="name" required)
+
+            label(for="client") Client
+            input(type="text" id="client" name="client")
+
+            label(for="service") Service
+            input(type="text" id="service" name="service")
+
+            button(type="submit") Create record

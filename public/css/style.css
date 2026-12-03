@@ -3,3 +3,48 @@ body {
     margin: 2rem;
     color: #33475b;
 }
+
+a {
+    color: #0091ae;
+}
+
+table {
+    border-collapse: collapse;
+    margin-top: 1rem;
+    min-width: 600px;
+}
+
+th,
+td {
+    border: 1px solid #cbd6e2;
+    padding: 0.6rem 1rem;
+    text-align: left;
+}
+
+th {
+    background: #f5f8fa;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-width: 360px;
+    margin-top: 1.5rem;
+}
+
+input {
+    padding: 0.5rem;
+    border: 1px solid #cbd6e2;
+    border-radius: 4px;
+    margin-bottom: 0.6rem;
+}
+
+button {
+    padding: 0.6rem;
+    background: #ff7a59;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
