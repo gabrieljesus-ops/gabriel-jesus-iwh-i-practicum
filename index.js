@@ -20,7 +20,20 @@ const headers = {
     'Content-Type': 'application/json'
 };
 
-// * Code for Route 1 goes here
+// * Route 1: homepage, lists all Brand Project records in a table
+app.get('/', async (req, res) => {
+    const listUrl = `https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_TYPE}`;
+    const params = { properties: CUSTOM_PROPERTIES.join(','), limit: 100 };
+
+    try {
+        const resp = await axios.get(listUrl, { headers, params });
+        const data = resp.data.results;
+        res.render('homepage', { title: 'Brand Projects | Integrating With HubSpot I Practicum', data });
+    } catch (error) {
+        console.error(error.response ? error.response.data : error.message);
+        res.status(500).send('Could not load the records. Check the server logs.');
+    }
+});
 
 // * Route 2: render the form to create a new Brand Project record
 app.get('/update-cobj', (req, res) => {
