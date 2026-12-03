@@ -27,7 +27,25 @@ app.get('/update-cobj', (req, res) => {
     res.render('updates', { title: 'Update Custom Object Form | Integrating With HubSpot I Practicum' });
 });
 
-// * Code for Route 3 goes here
+// * Route 3: create a new Brand Project record with the form data, then go back to the homepage
+app.post('/update-cobj', async (req, res) => {
+    const newRecord = {
+        properties: {
+            name: req.body.name,
+            client: req.body.client,
+            service: req.body.service
+        }
+    };
+    const createUrl = `https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_TYPE}`;
+
+    try {
+        await axios.post(createUrl, newRecord, { headers });
+        res.redirect('/');
+    } catch (error) {
+        console.error(error.response ? error.response.data : error.message);
+        res.status(500).send('Could not create the record. Check the server logs.');
+    }
+});
 
 /**
  * * This is sample code to give you a reference for how you should structure your calls.
