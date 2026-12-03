@@ -11,9 +11,21 @@ app.use(express.json());
 // * Please DO NOT INCLUDE the private app access token in your repo. Don't do this practicum in your normal account.
 const PRIVATE_APP_ACCESS = process.env.PRIVATE_APP_ACCESS;
 
+// Custom object "Brand Projects" (objectTypeId) and the custom properties it uses
+const CUSTOM_OBJECT_TYPE = '2-74148244';
+const CUSTOM_PROPERTIES = ['name', 'client', 'service'];
+
+const headers = {
+    Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
+    'Content-Type': 'application/json'
+};
+
 // * Code for Route 1 goes here
 
-// * Code for Route 2 goes here
+// * Route 2: render the form to create a new Brand Project record
+app.get('/update-cobj', (req, res) => {
+    res.render('updates', { title: 'Update Custom Object Form | Integrating With HubSpot I Practicum' });
+});
 
 // * Code for Route 3 goes here
 
